@@ -11,3 +11,5 @@ export async function reserve(id:string,stage:"questions"|"report"|"edit",_cost=
 export async function finishCredit(id:string,operation:string,success:boolean){await rpc(id,"finish",{operation,success})}
 export async function meter(id:string,stage:string,model:string,usage:unknown,pages=0){if(!usage||typeof usage!=="object")return;const u=usage as Record<string,unknown>;if(!Number.isSafeInteger(u.prompt_tokens)||!Number.isSafeInteger(u.completion_tokens))return;try{await rpc(id,"meter",{stage,model,input:u.prompt_tokens,output:u.completion_tokens,pages})}catch{console.error("paperwise:meter_unavailable")}}
 export function operationId(req:Request){const v=req.headers.get("x-operation-id");return v&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v)?v:crypto.randomUUID()}
+
+export async function backendHealth(){const {url,key}=cfg();const token=process.env.PAPERWISE_SERVER_TOKEN;if(url!=="https://cmsivigblfvfftyzprds.supabase.co"||!token)return false;const db=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});const {data,error}=await db.rpc("paperwise_backend_health",{p_token:token});return !error&&data===true;}
