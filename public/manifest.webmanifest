@@ -1,1 +1,1 @@
-{"name":"Paperwise","short_name":"Paperwise","start_url":"/","display":"standalone","background_color":"#111a0e","theme_color":"#111a0e","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"Paperwise","short_name":"Paperwise","start_url":"/paperwise/","display":"standalone","background_color":"#111a0e","theme_color":"#111a0e","icons":[{"src":"/paperwise/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}],"scope":"/paperwise/"}
